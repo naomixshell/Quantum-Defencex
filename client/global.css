@@ -1,0 +1,184 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Ghost Mode fonts */
+@font-face {
+  font-family: "UnifrakturCook";
+  src: url("/fonts/UnifrakturCook-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Ajimincho";
+  src: url("/fonts/Ajimincho-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Global dark palette + grain overlay */
+html,
+body {
+  @apply bg-black text-grayLight antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/noise.png");
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+/* Fog overlay & glitch utilities */
+.fog-overlay {
+  @apply absolute inset-0 bg-black/30 backdrop-blur-xs;
+}
+
+.glitch {
+  animation: glitch 0.7s ease-in-out infinite;
+}
+
+/* Logo shatter/assemble */
+@keyframes shatter1 { to { transform: translate(-6px, -4px) rotate(-12deg); opacity: .5; filter: blur(1px); } }
+@keyframes shatter2 { to { transform: translate(6px, 3px) rotate(10deg); opacity: .5; filter: blur(1px); } }
+@keyframes assemble { from { transform: translate(0,0) rotate(0); opacity: 1; filter: none; } to { transform: translate(0,0) rotate(0); opacity: 1; filter: none; } }
+.logo-shatter .frag-1 { animation: shatter1 .6s forwards; transform-origin: 12px 15px; }
+.logo-shatter .frag-2 { animation: shatter2 .6s forwards; transform-origin: 24px 15px; }
+.logo-assemble .frag-1, .logo-assemble .frag-2 { animation: assemble .3s forwards; }
+
+/* Glitch split-text link */
+.glitch-link { position: relative; display: inline-block; }
+.glitch-link .text { position: relative; }
+.glitch-link .slice { position: absolute; inset: 0; color: #ffd700; mix-blend-mode: screen; opacity: 0; pointer-events: none; }
+.glitch-link .slice.top { clip-path: polygon(0 0, 100% 0, 100% 48%, 0 48%); }
+.glitch-link .slice.bottom { clip-path: polygon(0 52%, 100% 52%, 100% 100%, 0 100%); }
+.glitch-link:hover .slice { opacity: 1; animation: glitch 0.7s steps(2, jump-none) infinite; }
+.glitch-link:hover .slice.top { transform: translate(-1px, -1px); }
+.glitch-link:hover .slice.bottom { transform: translate(1px, 1px); }
+
+/* Scroll progress with golden energy pulse */
+@keyframes energy-pulse { from { transform: translateX(-120px); opacity: .3; } 50% { opacity: .9; } to { transform: translateX(100%); opacity: .3; } }
+.scroll-progress { position: fixed; top: 0; left: 0; width: 100%; height: 4px; pointer-events: none; z-index: 70; }
+.scroll-progress .bar { height: 100%; background: linear-gradient(90deg, rgba(255,215,0,0.6), rgba(255,215,0,1)); box-shadow: 0 0 10px rgba(255,215,0,.6), 0 0 20px rgba(255,215,0,.3); position: relative; overflow: hidden; }
+.scroll-progress .bar .pulse { position: absolute; top: 0; left: 0; width: 120px; height: 100%; background: radial-gradient(closest-side, rgba(255,215,0,1), rgba(255,215,0,0)); filter: blur(2px); animation: energy-pulse 1.6s linear infinite; }
+
+/* Holographic card styling */
+@keyframes holo-scan { 0% { transform: translateY(-120%); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(120%); opacity: 0; } }
+.holo-card { position: relative; border: 1px solid rgba(255,215,0,0.18); box-shadow: 0 0 20px rgba(255,215,0,0.12), inset 0 0 12px rgba(255,215,0,0.06); overflow: hidden; }
+.holo-card::before { content: ""; position: absolute; left: 0; right: 0; top: -10%; height: 40%; background: linear-gradient(180deg, rgba(255,215,0,0.08), rgba(255,215,0,0)); filter: blur(6px); transform: translateY(-120%); }
+.holo-card:is(:hover, :focus-within)::before { animation: holo-scan 1.8s ease-in-out; }
+.holo-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 20% -20%, rgba(255,215,0,0.22), transparent 40%), radial-gradient(ellipse at 120% 20%, rgba(255,215,0,0.12), transparent 40%); mix-blend-mode: screen; }
+
+/* Cipher rain */
+@keyframes cipher-fall { from { transform: translateY(-120%); opacity: .2; } 50% { opacity: 1; } to { transform: translateY(120%); opacity: .2; } }
+.cipher-stream { position: absolute; top: -120%; display: flex; flex-direction: column; gap: 2px; color: #ffd700; filter: blur(0.3px); text-shadow: 0 0 6px rgba(255,215,0,0.6), 0 0 18px rgba(255,215,0,0.25); animation: cipher-fall 3.6s linear infinite; }
+.cipher-stream span { font-size: 12px; line-height: 12px; }
